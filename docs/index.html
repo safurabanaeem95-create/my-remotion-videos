@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Dunes school dates 2027–28</title>
+<title>Dunes school dates</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="School calendar for Grades 1 and 2, April 2027 to March 2028, with reminders and Google Calendar.">
+<meta name="description" content="School calendar from December 2026 to March 2028, with reminders and Google Calendar.">
 <meta name="theme-color" content="#2e3192">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
@@ -38,6 +38,7 @@ ul{list-style:none;margin:0;padding:0}
 .ev{display:grid;grid-template-columns:58px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .ev .d{background:var(--c);border-radius:10px;text-align:center;padding:6px 0;font-size:13px;line-height:1.2}.ev .d b{display:block;font-size:22px;font-weight:800}
 .ev p{color:var(--soft);font-size:15px}.ev .btn{padding:8px 12px;font-size:14px}
+#who{margin-bottom:24px}#wholabel{font-size:15px;color:var(--soft);margin-bottom:6px}#group [aria-pressed=true]{color:#fff}
 .past{opacity:.6}
 #list h3{margin:26px 0 4px;font-size:20px}
 input[type=search]{font:16px Figtree,system-ui,sans-serif;width:100%;min-height:46px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 14px;margin:14px 0 10px}
@@ -55,8 +56,9 @@ footer{color:var(--soft);font-size:14px;max-width:992px;margin:auto;padding:0 16
 </style>
 </head>
 <body>
-<header><h1>Dunes school dates 2027–28, Grades 1 and 2</h1><div id="next"></div></header>
+<header><h1>Dunes school dates</h1><div id="next"></div></header>
 <main>
+  <div id="who"><p id="wholabel">Child’s grade in 2026–27</p><div class="chips" id="group" role="group" aria-labelledby="wholabel"></div></div>
   <div id="month" class="split">
     <div>
       <div class="bar"><h2 id="mname" aria-live="polite"></h2><button id="prev" aria-label="Previous month">‹</button><button id="fwd" aria-label="Next month">›</button></div>
@@ -84,7 +86,7 @@ footer{color:var(--soft);font-size:14px;max-width:992px;margin:auto;padding:0 16
     </section>
     <section>
       <h3>Google Calendar that updates itself</h3>
-      <p>Subscribe once and changed dates follow. Google can take a day or so to pick up a change.</p>
+      <p>Subscribe once and changed dates follow. Google can take a day or so to pick up a change. The link is for the grade chosen at the top, so subscribe again if you change it.</p>
       <div class="row"><a class="btn main" id="gsub" target="_blank" rel="noopener">Subscribe in Google Calendar</a><button id="copyfeed">Copy calendar link</button><a class="btn" id="apple">Subscribe on iPhone</a></div>
       <ol>
         <li>Open the subscribe link in a computer’s browser. The Google Calendar phone app cannot add a calendar by link.</li>
@@ -106,39 +108,41 @@ footer{color:var(--soft);font-size:14px;max-width:992px;margin:auto;padding:0 16
     </section>
   </div>
 </main>
-<footer>Unofficial copy of the school’s published calendar. Dates may change as instructed by the MoE and the school, so confirm important ones with the school.</footer>
+<footer>Unofficial copy of the school’s published calendars for 2026–27 (KG, Grade 1 and Grades 6 to 10) and 2027–28 (Grades 1 and 2). Dates may change as instructed by the MoE and the school, so confirm important ones with the school.</footer>
 <nav><button data-v="month">Calendar</button><button data-v="list">All dates</button><button data-v="remind">Reminders</button></nav>
-<script src="calendar.js"></script>
+<script src="calendar.js?v=2"></script>
 <script>
 {
 const C = Cal, $ = id => document.getElementById(id), today = () => C.iso(new Date());
 const fmt = (s, o) => C.parse(s).toLocaleDateString('en-GB', o);
 const range = e => e.end === e.start ? fmt(e.start, { weekday: 'long', day: 'numeric', month: 'long' })
   : `${fmt(e.start, { weekday: 'short', day: 'numeric', month: 'short' })} to ${fmt(e.end, { weekday: 'short', day: 'numeric', month: 'short' })}`;
-const row = e => `<li class="ev ${e.end < today() ? 'past' : ''}" style="--c:var(--${e.kind})"><div class="d"><b>${+e.start.slice(8)}</b>${fmt(e.start, { month: 'short' })}</div><div><strong>${e.title}</strong><p>${range(e)}${e.note ? `. ${e.note}` : ''}</p></div><a class="btn" target="_blank" rel="noopener" href="${C.googleLink(e).replace(/&/g, '&amp;')}" aria-label="Add ${e.title} to Google Calendar">Add</a></li>`;
-const FIRST = '2027-04', LAST = '2028-04';
+const row = e => `<li class="ev ${e.end < today() ? 'past' : ''}" style="--c:var(--${e.kind})"><div class="d"><b>${+e.start.slice(8)}</b>${fmt(e.start, { month: 'short' })}</div><div><strong>${C.label(e, settings.group)}</strong><p>${range(e)}${e.note ? `. ${e.note}` : ''}</p></div><a class="btn" target="_blank" rel="noopener" href="${C.googleLink(e, settings.group).replace(/&/g, '&amp;')}" aria-label="Add ${C.label(e, settings.group)} to Google Calendar">Add</a></li>`;
+const FIRST = '2026-12', last = () => settings.group === 's' ? '2027-04' : '2028-04';
 let month = today().slice(0, 7), picked = null, kind = 'all', settings = { ...C.DEFAULTS };
-month = month < FIRST ? FIRST : month > LAST ? LAST : month;
+const clamp = () => { month = month < FIRST ? FIRST : month > last() ? last() : month; };
+const known = d => d <= (settings.group === 's' ? '2027-04-04' : '2028-04-02');
+clamp();
 
 function drawNext() {
-  const t = today(), e = C.EVENTS.find(x => x.start >= t) || C.EVENTS.find(x => x.end >= t);
-  $('next').innerHTML = e ? `<div class="date"><span>${fmt(e.start, { month: 'short' })}</span><b>${+e.start.slice(8)}</b>${fmt(e.start, { weekday: 'short' })}</div><div>${C.whenText(e, t)}<strong>${e.title}</strong></div>` : '<strong>This school year is over</strong>';
+  const t = today(), all = C.forGroup(settings.group), e = all.find(x => x.start >= t) || all.find(x => x.end >= t);
+  $('next').innerHTML = e ? `<div class="date"><span>${fmt(e.start, { month: 'short' })}</span><b>${+e.start.slice(8)}</b>${fmt(e.start, { weekday: 'short' })}</div><div>${C.whenText(e, t)}<strong>${C.label(e, settings.group)}</strong></div>` : '<strong>No more dates in this calendar yet</strong>';
 }
 function drawMonth() {
   const [y, m] = month.split('-').map(Number), n = new Date(y, m, 0).getDate(), days = [...Array(n)].map((_, i) => `${month}-${String(i + 1).padStart(2, '0')}`);
   $('mname').textContent = fmt(days[0], { month: 'long', year: 'numeric' });
-  $('prev').disabled = month === FIRST; $('fwd').disabled = month === LAST;
+  $('prev').disabled = month === FIRST; $('fwd').disabled = month === last();
   $('grid').innerHTML = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(d => `<small>${d}</small>`).join('') + '<i></i>'.repeat(new Date(y, m - 1, 1).getDay()) +
     days.map(d => {
-      const wd = C.parse(d).getDay(), ev = C.on(d).filter(e => !(e.kind === 'exam' && wd > 4)), e = ev[ev.length - 1];
-      return `<button data-d="${d}" class="${wd > 4 ? 'we' : ''} ${d === today() ? 'today' : ''}" aria-pressed="${d === picked}" aria-label="${fmt(d, { weekday: 'long', day: 'numeric', month: 'long' })}${ev.map(x => ', ' + x.title).join('')}" ${e ? `style="--c:var(--${e.kind})"` : ''}>${+d.slice(8)}</button>`;
+      const wd = C.parse(d).getDay(), ev = C.on(d, settings.group).filter(e => !(e.kind === 'exam' && wd > 4)), e = ev[ev.length - 1];
+      return `<button data-d="${d}" class="${wd > 4 ? 'we' : ''} ${d === today() ? 'today' : ''}" aria-pressed="${d === picked}" aria-label="${fmt(d, { weekday: 'long', day: 'numeric', month: 'long' })}${ev.map(x => ', ' + C.label(x, settings.group)).join('')}" ${e ? `style="--c:var(--${e.kind})"` : ''}>${+d.slice(8)}</button>`;
     }).join('');
-  $('sum').textContent = month === LAST ? 'This calendar ends on 2 April 2028.' : `${days.filter(C.isSchoolDay).length} school days, not counting Saturdays`;
-  const ev = picked ? C.on(picked) : C.EVENTS.filter(e => e.start <= days[n - 1] && e.end >= days[0]);
+  $('sum').textContent = month === last() ? (settings.group === 's' ? 'The Grades 6 to 10 calendar ends on 4 April 2027. The 2027–28 one isn’t in the app yet.' : 'This calendar ends on 2 April 2028.') : `${days.filter(C.isSchoolDay).length} school days, not counting Saturdays. ${month < '2027-04' ? '2026–27 calendar.' : '2027–28 calendar, Grades 1 and 2.'}`;
+  const ev = picked ? C.on(picked, settings.group) : C.forGroup(settings.group).filter(e => e.start <= days[n - 1] && e.end >= days[0]);
   $('dayname').textContent = picked ? fmt(picked, { weekday: 'long', day: 'numeric', month: 'long' }) : 'This month';
-  $('day').innerHTML = ev.map(row).join('') || `<li class="sum">${picked && month !== LAST ? (C.isSchoolDay(picked) ? 'Regular school day.' : C.parse(picked).getDay() > 4 ? 'Weekend.' : 'No school.') : 'Nothing listed.'}</li>`;
+  $('day').innerHTML = ev.map(row).join('') || `<li class="sum">${picked && !known(picked) ? 'Not in the calendar yet.' : picked ? (C.isSchoolDay(picked) ? 'Regular school day.' : C.parse(picked).getDay() > 4 ? 'Weekend.' : 'No school.') : 'Nothing listed.'}</li>`;
 }
-function go(step) { const [y, m] = month.split('-').map(Number); const next = C.iso(new Date(y, m - 1 + step, 1)).slice(0, 7); if (next >= FIRST && next <= LAST) { month = next; picked = null; drawMonth(); } }
+function go(step) { const [y, m] = month.split('-').map(Number); const next = C.iso(new Date(y, m - 1 + step, 1)).slice(0, 7); if (next >= FIRST && next <= last()) { month = next; picked = null; drawMonth(); } }
 $('prev').onclick = () => go(-1); $('fwd').onclick = () => go(1);
 $('grid').onclick = e => { const b = e.target.closest('[data-d]'); if (!b) return; const d = b.dataset.d; picked = picked === d ? null : d; drawMonth(); document.querySelector(`[data-d="${d}"]`).focus(); };
 let x0 = null;
@@ -149,7 +153,7 @@ function drawList() {
   const q = $('q').value.trim().toLowerCase();
   $('chips').innerHTML = [['all', 'All'], ...Object.entries(C.KINDS)].map(([k, t]) => `<button data-k="${k}" aria-pressed="${k === kind}" ${k === 'all' ? '' : `style="--c:var(--${k})"`}>${t}</button>`).join('');
   const groups = {};
-  for (const e of C.EVENTS) if ((kind === 'all' || e.kind === kind) && `${e.title} ${e.note} ${range(e)} ${C.KINDS[e.kind]}`.toLowerCase().includes(q)) (groups[fmt(e.start, { month: 'long', year: 'numeric' })] ||= []).push(e);
+  for (const e of C.forGroup(settings.group)) if ((kind === 'all' || e.kind === kind) && `${C.label(e, settings.group)} ${e.note} ${range(e)} ${C.KINDS[e.kind]}`.toLowerCase().includes(q)) (groups[fmt(e.start, { month: 'long', year: 'numeric' })] ||= []).push(e);
   $('all').innerHTML = Object.entries(groups).map(([m, ev]) => `<h3>${m}</h3><ul>${ev.map(row).join('')}</ul>`).join('') || '<p class="sum">No dates match.</p>';
 }
 $('q').oninput = drawList;
@@ -165,21 +169,30 @@ function show() {
 document.querySelector('nav').onclick = e => { if (e.target.dataset.v) location.hash = e.target.dataset.v; };
 addEventListener('hashchange', show);
 
-const base = new URL('./', location.href).href.split('#')[0], feed = base + 'calendar.ics', webcal = feed.replace(/^https?:/, 'webcal:');
-$('gsub').href = 'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(webcal);
-$('apple').href = webcal;
+const base = new URL('./', location.href).href.split('#')[0], feed = () => base + C.FEEDS[settings.group];
+function drawGroup() {
+  $('group').innerHTML = Object.entries(C.GROUPS).map(([g, t]) => `<button data-w="${g}" aria-pressed="${g === settings.group}">${t}</button>`).join('');
+  const webcal = feed().replace(/^https?:/, 'webcal:');
+  $('gsub').href = 'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(webcal);
+  $('apple').href = webcal;
+}
+$('group').onclick = async e => {
+  const g = e.target.dataset.w; if (!g) return;
+  settings.group = g; picked = null; clamp(); drawGroup(); refresh(); document.querySelector(`[data-w="${g}"]`).focus();
+  await C.save('_settings', settings); check();
+};
 async function copy(text, btn) {
   const old = btn.dataset.t ||= btn.textContent;
   try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = old; }, 2000); } catch { $('sstat').textContent = text; }
 }
-$('copyfeed').onclick = e => copy(feed, e.currentTarget);
+$('copyfeed').onclick = e => copy(feed(), e.currentTarget);
 $('share').onclick = async e => {
   const b = e.currentTarget;
   if (!navigator.share) return copy(base, b);
   try { await navigator.share({ title: document.title, url: base }); } catch (err) { if (err.name !== 'AbortError') copy(base, b); }
 };
 $('ics').onclick = () => {
-  const url = URL.createObjectURL(new Blob([C.toICS(C.EVENTS.filter(e => settings.kinds.includes(e.kind)), settings.leads)], { type: 'text/calendar' }));
+  const url = URL.createObjectURL(new Blob([C.toICS(C.forGroup(settings.group).filter(e => settings.kinds.includes(e.kind)), settings.leads, settings.group)], { type: 'text/calendar' }));
   const a = Object.assign(document.createElement('a'), { href: url, download: 'dunes-school-dates.ics' });
   a.click(); setTimeout(() => URL.revokeObjectURL(url), 10000);
 };
@@ -220,9 +233,9 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; $
 $('install').onclick = () => { prompt?.prompt(); prompt = null; $('install').hidden = true; };
 
 function refresh() { drawNext(); drawMonth(); drawList(); }
-refresh(); show(); drawSettings();
+refresh(); show(); drawGroup(); drawSettings();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
-C.load('_settings', {}).then(s => { settings = { ...C.DEFAULTS, ...s }; drawSettings(); check(); });
+C.load('_settings', {}).then(s => { settings = { ...C.DEFAULTS, ...s }; clamp(); drawGroup(); refresh(); drawSettings(); check(); });
 let shown = today();
 setInterval(() => { check(); if (today() !== shown) { shown = today(); refresh(); } }, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { drawNext(); check(); } });
