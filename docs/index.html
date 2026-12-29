@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dunes school dates 2027–28</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="School calendar for Grades 1 and 2, April 2027 to March 2028, with reminders and Google Calendar.">
+<meta name="theme-color" content="#2e3192">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#13142b);--ink:light-dark(#1b1c3a,#eeeefa);--soft:light-dark(#5a5c7c,#b0b2d2);--line:light-dark(#dfe0ee,#34365e);--brand:#2e3192;--link:light-dark(#2e3192,#b9bcff);
+--open:light-dark(#bdeccb,#1d6238);--exam:light-dark(#c3dcff,#25508f);--break:light-dark(#ffcfca,#8a3330);--saturday:light-dark(#ffe08a,#75590c);--event:light-dark(#e3ccfb,#643a91)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3,p{margin:0}h2{font-size:26px;line-height:1.15;font-weight:800}h3{font-size:19px;line-height:1.25}
+header{background:var(--brand);color:#fff;padding:calc(18px + env(safe-area-inset-top)) max(16px,calc(50vw - 480px)) 22px}
+header h1{font-size:17px;font-weight:600}
+#next{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin-top:16px}
+#next .date{background:#fff;color:#1b1c3a;border-radius:12px;text-align:center;width:76px;overflow:hidden;font-weight:600;font-size:14px;padding-bottom:5px}
+#next .date span{display:block;background:#f5b81f}#next .date b{display:block;font-size:32px;line-height:1.15;font-weight:800}
+#next strong{display:block;font-size:clamp(24px,6vw,34px);line-height:1.1;font-weight:800}
+main{max-width:992px;margin:auto;padding:24px 16px}
+button,.btn{font:600 16px/1.2 Figtree,system-ui,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.main{background:var(--brand);border-color:var(--brand);color:#fff}
+:focus-visible{outline:3px solid #f5b81f;outline-offset:2px}[hidden]{display:none!important}
+a{color:var(--link)}
+.bar{display:flex;align-items:center;gap:8px;margin-bottom:14px}.bar h2{flex:1}.bar button{width:44px;padding:0;font-size:22px}
+.split{display:grid;gap:28px}@media(min-width:800px){.split{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.grid small{font-size:13px;font-weight:600;color:var(--soft);padding-bottom:4px}
+.grid button{border:0;aspect-ratio:1;max-height:76px;width:100%;padding:0;font-size:17px;background:var(--c,transparent)}
+.grid .we{color:var(--soft)}.grid [style]{color:var(--ink)}
+.grid .today{box-shadow:inset 0 0 0 2px var(--link)}.grid [aria-pressed=true]{outline:3px solid var(--link);outline-offset:-1px}
+.sum{color:var(--soft);margin-top:12px}
+ul{list-style:none;margin:0;padding:0}
+.ev{display:grid;grid-template-columns:58px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ev .d{background:var(--c);border-radius:10px;text-align:center;padding:6px 0;font-size:13px;line-height:1.2}.ev .d b{display:block;font-size:22px;font-weight:800}
+.ev p{color:var(--soft);font-size:15px}.ev .btn{padding:8px 12px;font-size:14px}
+.past{opacity:.6}
+#list h3{margin:26px 0 4px;font-size:20px}
+input[type=search]{font:16px Figtree,system-ui,sans-serif;width:100%;min-height:46px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 14px;margin:14px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{font-size:15px;padding:8px 13px}.chips [aria-pressed=true]{background:var(--c,var(--brand));border-color:transparent}.chips [data-k=all][aria-pressed=true]{color:#fff}
+#remind section{padding:24px 0;border-bottom:1px solid var(--line)}#remind section>*+*{margin-top:12px}#remind p,#remind li{max-width:65ch}
+#remind h2+section{padding-top:14px}
+ol{margin:0;padding-left:22px}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:600;padding:0}
+label{display:flex;gap:12px;align-items:center;min-height:44px}input[type=checkbox]{width:22px;height:22px;accent-color:#4a4ed0;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.status{font-weight:600}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:220px;border:0;padding:10px 4px}nav [aria-current]{background:var(--brand);color:#fff}
+footer{color:var(--soft);font-size:14px;max-width:992px;margin:auto;padding:0 16px 20px}
+</style>
+</head>
+<body>
+<header><h1>Dunes school dates 2027–28, Grades 1 and 2</h1><div id="next"></div></header>
+<main>
+  <div id="month" class="split">
+    <div>
+      <div class="bar"><h2 id="mname" aria-live="polite"></h2><button id="prev" aria-label="Previous month">‹</button><button id="fwd" aria-label="Next month">›</button></div>
+      <div class="grid" id="grid"></div><p class="sum" id="sum"></p>
+    </div>
+    <div><h3 id="dayname"></h3><ul id="day"></ul></div>
+  </div>
+  <div id="list" hidden>
+    <h2>All dates</h2>
+    <input type="search" id="q" placeholder="Search, such as exam or Eid" aria-label="Search dates">
+    <div class="chips" id="chips"></div><div id="all"></div>
+  </div>
+  <div id="remind" hidden>
+    <h2>Reminders and calendar</h2>
+    <section>
+      <h3>1. Choose your reminders</h3>
+      <fieldset><legend>When</legend><div id="leads"></div></fieldset>
+      <fieldset><legend>What for</legend><div id="kinds"></div></fieldset>
+    </section>
+    <section>
+      <h3>2. Put them in your calendar</h3>
+      <p>This is the reliable way: your calendar reminds you even when this app is closed.</p>
+      <button class="main" id="ics">Download dates with reminders</button>
+      <p>Open the downloaded file with your phone’s calendar app and save the events. If your calendar drops the reminders, as Google Calendar can, set them in its own settings as shown below.</p>
+    </section>
+    <section>
+      <h3>Google Calendar that updates itself</h3>
+      <p>Subscribe once and changed dates follow. Google can take a day or so to pick up a change.</p>
+      <div class="row"><a class="btn main" id="gsub" target="_blank" rel="noopener">Subscribe in Google Calendar</a><button id="copyfeed">Copy calendar link</button><a class="btn" id="apple">Subscribe on iPhone</a></div>
+      <ol>
+        <li>Open the subscribe link in a computer’s browser. The Google Calendar phone app cannot add a calendar by link.</li>
+        <li>If it doesn’t ask to add the calendar, choose Other calendars, then From URL, and paste the copied link.</li>
+        <li>In that calendar’s settings, add a notification under All-day event notifications. Google ignores the reminders inside subscribed calendars, so this step is needed.</li>
+      </ol>
+      <p>For single dates on a phone, use the Add button beside any date. It opens Google Calendar with the date filled in.</p>
+    </section>
+    <section>
+      <h3>Notifications from this app</h3>
+      <p>A useful extra. They show when you open the app. With the app installed on Android, Chrome may also check in the background, at times it chooses.</p>
+      <div class="row"><button id="notif">Turn on notifications</button><button id="test" hidden>Send a test</button><button id="install" hidden>Install app</button></div>
+      <p class="status" id="nstat" role="status"></p>
+    </section>
+    <section>
+      <h3>Share with other parents</h3>
+      <p>Anyone with the link can open this. No account needed.</p>
+      <button id="share">Share this app</button><p class="status" id="sstat" role="status"></p>
+    </section>
+  </div>
+</main>
+<footer>Unofficial copy of the school’s published calendar. Dates may change as instructed by the MoE and the school, so confirm important ones with the school.</footer>
+<nav><button data-v="month">Calendar</button><button data-v="list">All dates</button><button data-v="remind">Reminders</button></nav>
+<script src="calendar.js"></script>
+<script>
+{
+const C = Cal, $ = id => document.getElementById(id), today = () => C.iso(new Date());
+const fmt = (s, o) => C.parse(s).toLocaleDateString('en-GB', o);
+const range = e => e.end === e.start ? fmt(e.start, { weekday: 'long', day: 'numeric', month: 'long' })
+  : `${fmt(e.start, { weekday: 'short', day: 'numeric', month: 'short' })} to ${fmt(e.end, { weekday: 'short', day: 'numeric', month: 'short' })}`;
+const row = e => `<li class="ev ${e.end < today() ? 'past' : ''}" style="--c:var(--${e.kind})"><div class="d"><b>${+e.start.slice(8)}</b>${fmt(e.start, { month: 'short' })}</div><div><strong>${e.title}</strong><p>${range(e)}${e.note ? `. ${e.note}` : ''}</p></div><a class="btn" target="_blank" rel="noopener" href="${C.googleLink(e).replace(/&/g, '&amp;')}" aria-label="Add ${e.title} to Google Calendar">Add</a></li>`;
+const FIRST = '2027-04', LAST = '2028-04';
+let month = today().slice(0, 7), picked = null, kind = 'all', settings = { ...C.DEFAULTS };
+month = month < FIRST ? FIRST : month > LAST ? LAST : month;
+
+function drawNext() {
+  const t = today(), e = C.EVENTS.find(x => x.start >= t) || C.EVENTS.find(x => x.end >= t);
+  $('next').innerHTML = e ? `<div class="date"><span>${fmt(e.start, { month: 'short' })}</span><b>${+e.start.slice(8)}</b>${fmt(e.start, { weekday: 'short' })}</div><div>${C.whenText(e, t)}<strong>${e.title}</strong></div>` : '<strong>This school year is over</strong>';
+}
+function drawMonth() {
+  const [y, m] = month.split('-').map(Number), n = new Date(y, m, 0).getDate(), days = [...Array(n)].map((_, i) => `${month}-${String(i + 1).padStart(2, '0')}`);
+  $('mname').textContent = fmt(days[0], { month: 'long', year: 'numeric' });
+  $('prev').disabled = month === FIRST; $('fwd').disabled = month === LAST;
+  $('grid').innerHTML = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(d => `<small>${d}</small>`).join('') + '<i></i>'.repeat(new Date(y, m - 1, 1).getDay()) +
+    days.map(d => {
+      const wd = C.parse(d).getDay(), ev = C.on(d).filter(e => !(e.kind === 'exam' && wd > 4)), e = ev[ev.length - 1];
+      return `<button data-d="${d}" class="${wd > 4 ? 'we' : ''} ${d === today() ? 'today' : ''}" aria-pressed="${d === picked}" aria-label="${fmt(d, { weekday: 'long', day: 'numeric', month: 'long' })}${ev.map(x => ', ' + x.title).join('')}" ${e ? `style="--c:var(--${e.kind})"` : ''}>${+d.slice(8)}</button>`;
+    }).join('');
+  $('sum').textContent = month === LAST ? 'This calendar ends on 2 April 2028.' : `${days.filter(C.isSchoolDay).length} school days, not counting Saturdays`;
+  const ev = picked ? C.on(picked) : C.EVENTS.filter(e => e.start <= days[n - 1] && e.end >= days[0]);
+  $('dayname').textContent = picked ? fmt(picked, { weekday: 'long', day: 'numeric', month: 'long' }) : 'This month';
+  $('day').innerHTML = ev.map(row).join('') || `<li class="sum">${picked && month !== LAST ? (C.isSchoolDay(picked) ? 'Regular school day.' : C.parse(picked).getDay() > 4 ? 'Weekend.' : 'No school.') : 'Nothing listed.'}</li>`;
+}
+function go(step) { const [y, m] = month.split('-').map(Number); const next = C.iso(new Date(y, m - 1 + step, 1)).slice(0, 7); if (next >= FIRST && next <= LAST) { month = next; picked = null; drawMonth(); } }
+$('prev').onclick = () => go(-1); $('fwd').onclick = () => go(1);
+$('grid').onclick = e => { const b = e.target.closest('[data-d]'); if (!b) return; const d = b.dataset.d; picked = picked === d ? null : d; drawMonth(); document.querySelector(`[data-d="${d}"]`).focus(); };
+let x0 = null;
+$('grid').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+$('grid').addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1); });
+
+function drawList() {
+  const q = $('q').value.trim().toLowerCase();
+  $('chips').innerHTML = [['all', 'All'], ...Object.entries(C.KINDS)].map(([k, t]) => `<button data-k="${k}" aria-pressed="${k === kind}" ${k === 'all' ? '' : `style="--c:var(--${k})"`}>${t}</button>`).join('');
+  const groups = {};
+  for (const e of C.EVENTS) if ((kind === 'all' || e.kind === kind) && `${e.title} ${e.note} ${range(e)} ${C.KINDS[e.kind]}`.toLowerCase().includes(q)) (groups[fmt(e.start, { month: 'long', year: 'numeric' })] ||= []).push(e);
+  $('all').innerHTML = Object.entries(groups).map(([m, ev]) => `<h3>${m}</h3><ul>${ev.map(row).join('')}</ul>`).join('') || '<p class="sum">No dates match.</p>';
+}
+$('q').oninput = drawList;
+$('chips').onclick = e => { const b = e.target.closest('[data-k]'); if (b) { kind = b.dataset.k; drawList(); document.querySelector(`[data-k="${kind}"]`).focus(); } };
+
+const views = ['month', 'list', 'remind'];
+function show() {
+  const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'month';
+  for (const id of views) $(id).hidden = id !== v;
+  document.querySelectorAll('nav button').forEach(b => b.dataset.v === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  scrollTo(0, 0);
+}
+document.querySelector('nav').onclick = e => { if (e.target.dataset.v) location.hash = e.target.dataset.v; };
+addEventListener('hashchange', show);
+
+const base = new URL('./', location.href).href.split('#')[0], feed = base + 'calendar.ics', webcal = feed.replace(/^https?:/, 'webcal:');
+$('gsub').href = 'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(webcal);
+$('apple').href = webcal;
+async function copy(text, btn) {
+  const old = btn.dataset.t ||= btn.textContent;
+  try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = old; }, 2000); } catch { $('sstat').textContent = text; }
+}
+$('copyfeed').onclick = e => copy(feed, e.currentTarget);
+$('share').onclick = async e => {
+  const b = e.currentTarget;
+  if (!navigator.share) return copy(base, b);
+  try { await navigator.share({ title: document.title, url: base }); } catch (err) { if (err.name !== 'AbortError') copy(base, b); }
+};
+$('ics').onclick = () => {
+  const url = URL.createObjectURL(new Blob([C.toICS(C.EVENTS.filter(e => settings.kinds.includes(e.kind)), settings.leads)], { type: 'text/calendar' }));
+  const a = Object.assign(document.createElement('a'), { href: url, download: 'dunes-school-dates.ics' });
+  a.click(); setTimeout(() => URL.revokeObjectURL(url), 10000);
+};
+
+const supported = 'serviceWorker' in navigator && 'Notification' in self;
+function drawSettings() {
+  const box = (group, id, label) => `<label><input type="checkbox" data-g="${group}" id="s-${id}" value="${id}" ${settings[group].includes(id) ? 'checked' : ''}>${label}</label>`;
+  $('leads').innerHTML = Object.entries(C.LEADS).map(([id, l]) => box('leads', id, l.label)).join('');
+  $('kinds').innerHTML = Object.entries(C.KINDS).map(([id, l]) => box('kinds', id, l)).join('');
+  drawNotif();
+}
+function drawNotif(msg) {
+  const on = supported && settings.on && Notification.permission === 'granted';
+  $('notif').textContent = on ? 'Turn off notifications' : 'Turn on notifications';
+  $('notif').disabled = !supported; $('test').hidden = !on;
+  $('nstat').textContent = msg || (!supported ? 'Not available in this browser. On iPhone, tap Share, then Add to Home Screen, and open the app from there.'
+    : Notification.permission === 'denied' ? 'Blocked. Allow notifications for this site in your browser settings.' : on ? 'Notifications are on.' : 'Notifications are off.');
+}
+$('remind').addEventListener('change', async e => {
+  const g = e.target.dataset.g; if (!g) return;
+  settings[g] = [...document.querySelectorAll(`[data-g=${g}]:checked`)].map(i => i.value);
+  await C.save('_settings', settings);
+});
+const check = async () => { if (supported && settings.on) await C.notifyDue(await navigator.serviceWorker.ready); };
+$('notif').onclick = async () => {
+  const turnOn = !(settings.on && Notification.permission === 'granted');
+  if (turnOn && await Notification.requestPermission() !== 'granted') return drawNotif();
+  settings.on = turnOn; await C.save('_settings', settings);
+  const reg = await navigator.serviceWorker.ready;
+  let bg = false;
+  try { if (turnOn) { await reg.periodicSync.register('reminders', { minInterval: 6 * 36e5 }); bg = true; } else await reg.periodicSync?.unregister('reminders'); } catch { /* needs an installed app on Chrome */ }
+  drawNotif(turnOn ? (bg ? 'On, with background checks when Chrome allows them.' : 'On, whenever you open the app. Use your calendar for reminders while it is closed.') : '');
+  check();
+};
+$('test').onclick = async () => (await navigator.serviceWorker.ready).showNotification('Reminders are working', { body: 'School dates will appear like this.', icon: 'icon-192.png', tag: 'test' });
+let prompt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; $('install').hidden = false; });
+$('install').onclick = () => { prompt?.prompt(); prompt = null; $('install').hidden = true; };
+
+function refresh() { drawNext(); drawMonth(); drawList(); }
+refresh(); show(); drawSettings();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+C.load('_settings', {}).then(s => { settings = { ...C.DEFAULTS, ...s }; drawSettings(); check(); });
+let shown = today();
+setInterval(() => { check(); if (today() !== shown) { shown = today(); refresh(); } }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { drawNext(); check(); } });
+}
+</script>
+</body>
+</html>
